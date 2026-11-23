@@ -27,6 +27,20 @@ export default function Settings() {
       </Card>
 
       <Card
+        title="Help and feedback"
+        subtitle="Found a bug or have an idea? Tell us, and see what we are working on."
+      >
+        <div className="get-app-platforms">
+          <Link className="get-app-download-btn" to="/settings/report-problem?from=settings">
+            Report a problem
+          </Link>
+          <Link className="get-app-download-btn" to="/coming-soon">
+            Coming soon
+          </Link>
+        </div>
+      </Card>
+
+      <Card
         title="Privacy"
         subtitle="How UniLink collects and uses your information."
       >

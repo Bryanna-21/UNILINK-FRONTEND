@@ -5,6 +5,7 @@ import { FaBell, FaCheckDouble } from "react-icons/fa";
 
 import userNotificationService from "../services/userNotificationService";
 import { resolveWebLink } from "../utils/notificationLinks";
+import { subscribe } from "../utils/liveBus";
 
 import "./MyNotifications.css";
 
@@ -77,6 +78,27 @@ const MyNotifications = () => {
   useEffect(() => {
     loadNotifications();
   }, [loadNotifications]);
+
+  // A notification arrived live (or the counts changed on another device): refresh this tab quietly, with no spinner.
+  useEffect(() => {
+    const refresh = async () => {
+      const requestId = ++latestRequest.current;
+      try {
+        const res = await userNotificationService.getMyNotifications(category);
+        if (requestId !== latestRequest.current) return;
+        setNotifications(res?.data || []);
+        setCounts({ ...NO_COUNTS, ...(res?.counts || {}) });
+      } catch (error) {
+        // The list is already on screen; a failed quiet refresh is not worth a message.
+      }
+    };
+    const offNotification = subscribe("notification", refresh);
+    const offCount = subscribe("count", refresh);
+    return () => {
+      offNotification();
+      offCount();
+    };
+  }, [category]);
 
   const handleClick = async (notification) => {
     if (!notification.read) {

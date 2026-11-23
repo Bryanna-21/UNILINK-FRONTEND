@@ -67,6 +67,8 @@ import Polls from "../pages/Polls";
 import Clubs from "../pages/Clubs";
 import Settings from "../pages/Settings";
 import ChangePassword from "../pages/ChangePassword";
+import ReportProblem from "../pages/ReportProblem";
+import ComingSoon from "../pages/ComingSoon";
 import StudentAnnouncements from "../pages/Student/Announcements";
 import Projects from "../pages/Projects";
 import Apps from "../pages/Apps";
@@ -363,6 +365,8 @@ export default function AppRoutes() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/settings/change-password" element={<ChangePassword />} />
+          <Route path="/settings/report-problem" element={<ReportProblem />} />
+          <Route path="/coming-soon" element={<ComingSoon />} />
           <Route path="/apps" element={<Apps />} />
         </Route>
       </Route>

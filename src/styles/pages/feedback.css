@@ -1,0 +1,27 @@
+/* Report a problem, Coming soon, and the live notification toast. Uses the app's design tokens (base/variables.css). */
+.report-sub { color: var(--text-light); margin: 0 0 16px; }
+.report-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.report-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+.report-chip--on { border-color: var(--primary); color: var(--primary); background: #eaf2ff; }
+.report-label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.report-text { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); font: inherit; color: var(--text); background: var(--surface); resize: vertical; }
+.report-count { text-align: right; font-size: 12px; color: var(--text-light); margin-top: 4px; }
+.report-note { font-size: 12px; color: var(--text-light); margin: 12px 0; line-height: 1.5; }
+.report-error { color: var(--danger); font-size: 14px; margin: 8px 0; }
+.report-send { background: var(--primary); color: #fff; border: 0; border-radius: var(--radius); padding: 12px 22px; font-weight: 700; cursor: pointer; }
+.report-send:disabled { opacity: 0.45; cursor: not-allowed; }
+.report-done { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; max-width: 520px; }
+.report-ref { font-size: 18px; font-weight: 800; letter-spacing: 1px; color: var(--primary); }
+
+.coming-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 640px; }
+.coming-card { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.coming-icon { font-size: 26px; }
+.coming-body h3 { margin: 0; font-size: 16px; color: var(--text); }
+.coming-body p { margin: 4px 0 0; font-size: 14px; color: var(--text-light); line-height: 1.5; }
+.coming-eta { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--primary); background: #eaf2ff; padding: 3px 8px; border-radius: 999px; }
+.coming-empty { color: var(--text-light); }
+.coming-link { display: inline-block; margin-top: 20px; font-weight: 700; color: var(--primary); }
+
+.live-toast { display: flex; flex-direction: column; gap: 2px; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+.live-toast-title { font-weight: 700; }
+.live-toast-body { font-size: 13px; opacity: 0.8; }

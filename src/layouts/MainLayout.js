@@ -6,10 +6,14 @@ import PageTransition from "../components/layout/PageTransition";
 import AppFooter from "../components/layout/AppFooter";
 import EmergencyMenu from "../components/Emergency";
 import PrivacyNoticeGate from "../components/PrivacyNoticeGate";
+import { useAuth } from "../context/AuthContext";
+import useRealtimeNotifications from "../hooks/useRealtimeNotifications";
 import "../styles/layout/layout.css";
 
 export default function MainLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user } = useAuth();
+  useRealtimeNotifications(user); // live notifications while the page is open
 
   return (
     <div className="layout">

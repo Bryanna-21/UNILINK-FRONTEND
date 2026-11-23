@@ -12,6 +12,7 @@ import {
 
 import { useAuth } from "../../context/AuthContext";
 import userNotificationService from "../../services/userNotificationService";
+import { subscribe } from "../../utils/liveBus";
 
 // The notifications page is for students and lecturers only.
 const HAS_NOTIFICATIONS = ["student", "lecturer"];
@@ -44,6 +45,12 @@ export default function Topbar({ onMenuClick }) {
     return () => {
       cancelled = true;
     };
+  }, [showBell]);
+
+  // The badge follows the live count whenever the server tells us (a new notification, or one read elsewhere).
+  useEffect(() => {
+    if (!showBell) return undefined;
+    return subscribe("count", (c) => setUnread(Number(c?.unreadCount) || 0));
   }, [showBell]);
 
   const handleSearch = (event) => {
