@@ -161,6 +161,11 @@ export default function VerifyOtp() {
           </button>
         </p>
 
+        <p className="auth-link" style={{ fontSize: 13, color: "#666" }}>
+          Still nothing? Check your spam folder. If you already have an account with this email, no code is sent: sign in, or
+          use "Forgot password" on the sign-in page.
+        </p>
+
         <p className="auth-link">
           <Link to="/login" style={{ color: "#007bff", textDecoration: "none" }}>
             Back to login

@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import MessageThread from "../MessageThread";
 import messageService from "../../services/messageService";
 import { io } from "socket.io-client";
+import { publish } from "../../utils/liveBus";
 
 jest.mock("../../services/messageService");
 jest.mock("../../services/userService", () => ({ __esModule: true, default: { getUserSummary: jest.fn().mockResolvedValue({ data: { name: "Amina" } }) } }));
@@ -132,4 +133,17 @@ test("does not connect when there is no login token", async () => {
   localStorage.clear();
   await render(direct, [msg("m1", "them", ["them"])]);
   expect(io).not.toHaveBeenCalled();
+});
+
+test("a live message signal for this conversation fetches the new message at once; one for another conversation does not", async () => {
+  await render(direct, [msg("m1", "them", ["them"])]);
+  const before = messageService.getMessages.mock.calls.length;
+  messageService.getMessages.mockResolvedValue({ data: [msg("m1", "them", ["them"]), msg("m2", "them", ["them"], "hello there")] });
+  await act(async () => { publish("message", { conversationId: "c1" }); });
+  await flush();
+  expect(messageService.getMessages.mock.calls.length).toBe(before + 1);
+  expect(container.textContent).toContain("hello there");
+  await act(async () => { publish("message", { conversationId: "some-other-chat" }); });
+  await flush();
+  expect(messageService.getMessages.mock.calls.length).toBe(before + 1);
 });

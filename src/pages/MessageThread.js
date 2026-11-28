@@ -4,6 +4,7 @@ import { toast } from "react-hot-toast";
 import { io } from "socket.io-client";
 
 import env from "../config/env";
+import { subscribe } from "../utils/liveBus";
 import messageService from "../services/messageService";
 import userService from "../services/userService";
 import { useAuth } from "../context/AuthContext";
@@ -150,6 +151,18 @@ const MessageThread = () => {
 
     return () => clearInterval(pollRef.current);
   }, [loadMessages, applyMessages]);
+
+  // A new message for THIS conversation arrived live (services/realtime.js): fetch it now instead of waiting for the next poll.
+  useEffect(() => {
+    return subscribe("message", async (m) => {
+      if (!m || m.conversationId !== conversationId) return;
+      try {
+        applyMessages(await loadMessages());
+      } catch {
+        // The next poll will pick it up.
+      }
+    });
+  }, [conversationId, loadMessages, applyMessages]);
 
   // Live typing. A failed connection is not an error: messages still arrive by
   // polling, the typing dots just do not show.

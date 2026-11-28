@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 
 import messageService from "../services/messageService";
+import { subscribe } from "../utils/liveBus";
 import userService from "../services/userService";
 import { useAuth } from "../context/AuthContext";
 
@@ -111,6 +112,13 @@ const Messages = () => {
   const handleOpenConversation = (conversationId) => {
     navigate(`/messages/${conversationId}`);
   };
+
+  // A new message arrived live: refresh the list now (unread counts and the latest message move to the top).
+  useEffect(() => {
+    if (!user?.id) return undefined;
+    return subscribe("message", () => fetchConversations());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
 
   // Re-fetch when the tab regains focus (e.g. navigating back from a
   // thread after reading it) so unread counts reflect what was just

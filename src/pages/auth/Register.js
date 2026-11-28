@@ -201,7 +201,7 @@ export default function Register() {
     // unverified. Route to the OTP screen with the userId the backend
     // just gave us, instead of discarding it and sending the user to
     // /login where they'd only hit "please verify your email" anyway.
-    toast.success(result.message || "Account created! Check your email for a code.");
+    toast.success(result.message || "Check your email for what to do next.");
 
     navigate("/verify-otp", {
       state: { userId: result.userId },
