@@ -29,12 +29,15 @@ import Notes from "../pages/Student/Notes";
 import Attendance from "../pages/Student/Attendance";
 import Units from "../pages/Student/Units";
 import AcademicsHub from "../pages/Student/AcademicsHub";
+import LecturerTools from "../pages/Lecturer/LecturerTools";
+import AdminTools from "../pages/Admin/AdminTools";
 
 /* Lecturer pages */
 import LecturerDashboard from "../pages/Lecturer/Dashboard";
 import LecturerCourses from "../pages/Lecturer/Courses";
 import ExamList from "../pages/Lecturer/ExamList";
 import UploadNotes from "../pages/Lecturer/UploadNotes";
+import CreateAssignment from "../pages/Lecturer/CreateAssignment";
 import CreateExam from "../pages/Lecturer/CreateExam";
 import ViewExam from "../pages/Lecturer/ViewExam";
 import EditExam from "../pages/Lecturer/EditExam";
@@ -46,6 +49,7 @@ import Announcements from "../pages/Lecturer/Announcements";
 /* Admin pages */
 import Dashboard from "../pages/Admin/Dashboard";
 import ManageUsers from "../pages/Admin/Users";
+import ManageRoles from "../pages/Admin/ManageRoles";
 
 /* Shared pages (any authenticated role) */
 import Feed from "../pages/Feed";
@@ -59,6 +63,9 @@ import Notifications from "../pages/Notifications";
 import Profile from "../pages/Profile";
 import EditProfile from "../pages/EditProfile";
 import Search from "../pages/Search";
+import UserProfile from "../pages/UserProfile";
+import BlockedPeople from "../pages/BlockedPeople";
+import CommunityStandards from "../pages/CommunityStandards";
 import Marketplace from "../pages/Marketplace";
 import LostAndFound from "../pages/LostAndFound";
 import Library from "../pages/Library";
@@ -286,6 +293,14 @@ export default function AppRoutes() {
             }
           />
           <Route
+            path="/lecturer/create-assignment"
+            element={
+              <RoleGuard roles={["lecturer"]}>
+                <CreateAssignment />
+              </RoleGuard>
+            }
+          />
+          <Route
             path="/lecturer/submissions"
             element={
               <RoleGuard roles={["lecturer", "admin"]}>
@@ -336,6 +351,33 @@ export default function AppRoutes() {
             }
           />
 
+          {/* Tools hubs: the second tab for lecturers and admins */}
+          <Route
+            path="/lecturer/tools"
+            element={
+              <RoleGuard roles={["lecturer"]}>
+                <LecturerTools />
+              </RoleGuard>
+            }
+          />
+          <Route
+            path="/admin/tools"
+            element={
+              <RoleGuard roles={["admin"]}>
+                <AdminTools />
+              </RoleGuard>
+            }
+          />
+
+          <Route
+            path="/admin/roles"
+            element={
+              <RoleGuard roles={["admin"]}>
+                <ManageRoles />
+              </RoleGuard>
+            }
+          />
+
           {/* Shared — any authenticated role */}
           <Route path="/feed" element={<Feed />} />
           <Route path="/communities" element={<Communities />} />
@@ -367,6 +409,9 @@ export default function AppRoutes() {
           <Route path="/settings/change-password" element={<ChangePassword />} />
           <Route path="/settings/report-problem" element={<ReportProblem />} />
           <Route path="/coming-soon" element={<ComingSoon />} />
+          <Route path="/settings/blocked" element={<BlockedPeople />} />
+          <Route path="/community-standards" element={<CommunityStandards />} />
+          <Route path="/user/:id" element={<UserProfile />} />
           <Route path="/apps" element={<Apps />} />
         </Route>
       </Route>

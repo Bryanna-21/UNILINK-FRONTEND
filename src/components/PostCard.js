@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useInRouterContext } from "react-router-dom";
 import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import DocumentPager from "./DocumentPager";
@@ -6,6 +7,7 @@ import { audienceBadge } from "../utils/audience";
 import { savePostMedia } from "../utils/savePost";
 import "../styles/Postcard.css";
 import "../styles/postDocument.css";
+import "../styles/pages/userProfile.css";
 
 // How often a document that is still being prepared is checked for new page images, and for how long.
 // Pages are drawn a few at a time (1 and 2 first), so the check goes on until the document is finished.
@@ -97,6 +99,21 @@ function MediaItem({ item }) {
   );
 }
 
+// "Posted by <name>", and the name opens that person's profile. Rendered without a router (as in
+// tests) it is just text.
+function AuthorName({ post }) {
+  const inRouter = useInRouterContext();
+  const name = post.authorName || "Unknown user";
+  if (inRouter && post.userId) {
+    return (
+      <Link className="post-author-link" to={`/user/${post.userId}`}>
+        {name}
+      </Link>
+    );
+  }
+  return name;
+}
+
 export default function PostCard({ post, refresh }) {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -175,7 +192,7 @@ export default function PostCard({ post, refresh }) {
       <div className="post-header">
         <h4>{post.title || "Untitled"}</h4>
         <span className="post-author">
-          Posted by {post.authorName || "Unknown user"}
+          Posted by <AuthorName post={post} />
         </span>
       </div>
 

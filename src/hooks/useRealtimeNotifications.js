@@ -8,9 +8,7 @@ import userNotificationService from "../services/userNotificationService";
 import { publish } from "../utils/liveBus";
 import { resolveWebLink } from "../utils/notificationLinks";
 import {
-  copyForMessage,
   copyForNotification,
-  isInThread,
   parseCountEvent,
   parseMessageEvent,
   parseNotificationEvent,
@@ -83,9 +81,8 @@ export default function useRealtimeNotifications(user) {
       onMessage: (raw) => {
         const m = parseMessageEvent(raw);
         if (!m) return;
+        // The thread and the list refresh from this, and NewMessageAlerts announces it (one toast, not two).
         publish("message", m);
-        if (isInThread(pathRef.current, m.conversationId)) return;
-        show(`msg-${m.messageId}`, copyForMessage(m), `/messages/${m.conversationId}`);
       },
     });
 
