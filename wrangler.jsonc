@@ -1,5 +1,6 @@
 {
   "name": "unilink-frontend",
+  "keep_vars": true,
   "main": "worker/index.js",
   "compatibility_date": "2026-12-16",
   "observability": { "enabled": true },
