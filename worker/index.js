@@ -7,6 +7,12 @@ const DEFAULT_BACKEND = "https://unilink-backend-1.onrender.com";
 
 export default {
   async fetch(request, env) {
+    // Setup check: reports only WHETHER the secret exists and the NAMES of the variables, never a value.
+    if (new URL(request.url).pathname === "/api/_edge") {
+      return new Response(JSON.stringify({ secretPresent: Boolean(env.EDGE_PROXY_SECRET), variableNames: Object.keys(env).sort() }), {
+        headers: { "content-type": "application/json", "cache-control": "no-store" },
+      });
+    }
     if (!env.EDGE_PROXY_SECRET) {
       // Fail closed: without the secret the server would see one address for everybody and throttle the whole campus.
       return new Response(JSON.stringify({ status: "error", message: "Service is being set up. Please try again shortly." }), {
