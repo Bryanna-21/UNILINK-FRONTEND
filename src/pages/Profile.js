@@ -44,9 +44,14 @@ export default function Profile() {
 
   return (
     <div className="sh-page">
+      {user.coverUrl && <img src={user.coverUrl} alt="" style={{ width: "100%", height: 140, objectFit: "cover", borderRadius: 12 }} />}
       <section className="me-card">
         <div className="me-avatar" aria-hidden="true">
-          {(user.name || "?").trim().charAt(0).toUpperCase()}
+          {user.avatarUrl ? (
+            <img src={user.avatarUrl} alt="" style={{ width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover" }} />
+          ) : (
+            (user.name || "?").trim().charAt(0).toUpperCase()
+          )}
         </div>
 
         <div className="me-details">
