@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Card from "../components/common/Card";
 import SecurityCard from "../components/SecurityCard";
 import PrivacySettingsCard from "../components/PrivacySettingsCard";
+import DeleteAccountCard from "../components/DeleteAccountCard";
 import "../styles/pages/safetyPages.css";
 import "../styles/pages/settings.css";
 
@@ -29,6 +30,8 @@ export default function Settings() {
       </Card>
 
       <PrivacySettingsCard />
+      <DeleteAccountCard />
+      <p><Link to="/terms">Terms of Service</Link> · <Link to="/privacy">Privacy Notice</Link></p>
 
       <Card
         title="Help and feedback"
