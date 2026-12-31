@@ -12,6 +12,7 @@ export default function Register() {
   const { register } = useAuth();
 
   const [loading, setLoading] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [error, setError] = useState("");
   const [universities, setUniversities] = useState([]);
   const [universitiesLoading, setUniversitiesLoading] = useState(false);
@@ -366,6 +367,12 @@ export default function Register() {
             disabled={loading}
             required
           />
+
+          <label style={{ display: "block", margin: "8px 0" }}>
+            <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required />{" "}
+            I am 18 or older (or have a guardian's consent), I agree to the <a href="/terms" target="_blank" rel="noreferrer">Terms</a> and
+            have read the <a href="/privacy" target="_blank" rel="noreferrer">Privacy Notice</a>.
+          </label>
 
           <button
             type="submit"

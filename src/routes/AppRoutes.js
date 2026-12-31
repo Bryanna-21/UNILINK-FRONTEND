@@ -85,6 +85,7 @@ import Unauthorized from "../pages/Errors/Unauthorized";
 import NotFound from "../pages/Errors/NotFound";
 import Download from "../pages/Download";
 import Privacy from "../pages/Privacy";
+import Terms from "../pages/Terms";
 
 export default function AppRoutes() {
   return (
@@ -423,6 +424,7 @@ export default function AppRoutes() {
           which would redirect signed-in users to their dashboard. */}
       <Route path="/download" element={<Download />} />
       <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>

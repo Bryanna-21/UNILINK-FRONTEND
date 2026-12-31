@@ -1,3 +1,4 @@
+import Avatar from "../components/common/Avatar";
 import React, { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
@@ -20,6 +21,7 @@ const Messages = () => {
   const [conversations, setConversations] = useState([]);
   const [participantNames, setParticipantNames] = useState({});
   const [participantRoles, setParticipantRoles] = useState({});
+  const [avatars, setAvatars] = useState({});
   const [loading, setLoading] = useState(true);
 
   const fetchConversations = async () => {
@@ -46,8 +48,10 @@ const Messages = () => {
 
       const names = {};
       const roles = {};
+      const photos = {};
       results.forEach((result, i) => {
         if (result.status === "fulfilled") {
+          photos[uniqueIds[i]] = result.value?.data?.avatarUrl || null;
           names[uniqueIds[i]] = result.value?.data?.name || "Unknown User";
           roles[uniqueIds[i]] = result.value?.data?.role || "student";
         } else {
@@ -57,6 +61,7 @@ const Messages = () => {
       });
       setParticipantNames(names);
       setParticipantRoles(roles);
+      setAvatars(photos);
     } catch (error) {
       toast.error(
         error.response?.data?.message || "Failed to load conversations."
@@ -178,6 +183,7 @@ const Messages = () => {
               className="conversation-list-item"
               onClick={() => handleOpenConversation(conv._id)}
             >
+              <Avatar size="small" name={getDisplayTitle(conv)} src={avatars[conv.participantIds?.find((id) => id !== user?.id)]} />
               <div className="conversation-title">{getDisplayTitle(conv)}</div>
               <div className="conversation-list-item-right">
                 {conv.type !== "direct" && (
