@@ -67,7 +67,7 @@ export default function EmergencyMenu() {
       alert("Help request sent.");
     } catch (err) {
       console.warn("Failed to request help:", err.message);
-      alert("Help requests aren't available yet. Please contact emergency services directly if needed.");
+      alert("Your help request could not be sent. Please contact emergency services directly if needed.");
     }
   };
 
@@ -80,6 +80,7 @@ export default function EmergencyMenu() {
       {open && (
         <div style={menu}>
           <SosButton contacts={contacts} />
+          <a href="/trusted-contacts" style={item}>Manage trusted contacts</a>
 
           <h4>Emergency Contacts</h4>
 

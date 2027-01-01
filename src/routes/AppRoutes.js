@@ -62,6 +62,7 @@ import MessageThread from "../pages/MessageThread";
 import Notifications from "../pages/Notifications";
 import Profile from "../pages/Profile";
 import PostView from "../pages/PostView";
+import TrustedContacts from "../pages/TrustedContacts";
 import AccountStanding from "../pages/AccountStanding";
 import EditProfile from "../pages/EditProfile";
 import Search from "../pages/Search";
@@ -399,6 +400,7 @@ export default function AppRoutes() {
           />
           <Route path="/profile" element={<Profile />} />
           <Route path="/post/:id" element={<PostView />} />
+          <Route path="/trusted-contacts" element={<TrustedContacts />} />
           <Route path="/account-standing" element={<AccountStanding />} />
           <Route path="/profile/edit" element={<EditProfile />} />
           <Route path="/search" element={<Search />} />

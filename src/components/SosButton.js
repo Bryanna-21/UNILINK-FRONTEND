@@ -17,7 +17,7 @@ export default function SosButton({ contacts = [] }) {
   const [phase, setPhase] = useState("idle");
   const [seconds, setSeconds] = useState(COUNTDOWN_FROM);
   const [place, setPlace] = useState("");
-  const [notified, setNotified] = useState(0);
+  const [notified, setNotified] = useState([]);
   const [errorText, setErrorText] = useState("");
 
   const holdTimer = useRef(null);
@@ -51,7 +51,7 @@ export default function SosButton({ contacts = [] }) {
         location: placeRef.current.trim() || undefined,
       });
       const list = res?.data?.notifiedContacts;
-      setNotified(Array.isArray(list) ? list.length : 0);
+      setNotified(Array.isArray(list) ? list : []);
       setPhase("sent");
     } catch (err) {
       setErrorText(err?.response?.data?.message || "Check your connection.");
@@ -128,7 +128,13 @@ export default function SosButton({ contacts = [] }) {
     return (
       <div style={styles.card} role="status">
         <div style={styles.text}>SOS sent. Campus admins have been alerted.</div>
-        {notified > 0 && <div style={styles.smallRed}>Your trusted contacts were also alerted.</div>}
+        {notified.some((n) => n.smsStatus === "sent") && (
+          <div style={styles.smallRed}>Text sent to: {notified.filter((n) => n.smsStatus === "sent").map((n) => n.name).join(", ")}.</div>
+        )}
+        {notified.some((n) => n.smsStatus !== "sent") && (
+          <div style={styles.smallRed}>NOT reached by text: {notified.filter((n) => n.smsStatus !== "sent").map((n) => `${n.name} (${n.phone})`).join(", ")}. Call them yourself.</div>
+        )}
+        {!notified.length && <div style={styles.smallRed}>No trusted contacts were texted.</div>}
         <div style={styles.smallRed}>If you are in danger, call now:</div>
         {dial}
         <button type="button" style={styles.cancel} onClick={reset}>
