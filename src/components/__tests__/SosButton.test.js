@@ -106,6 +106,7 @@ test("trusted contacts being alerted is mentioned only when it happened", async 
   await fullCountdown();
   expect(text()).toContain("Text sent to: Mum.");
   expect(text()).toContain("NOT reached by text: Dad (0733)");
+  expect(text()).toContain("Text them from my phone");
 });
 
 test("a failure says so, offers the numbers, and lets the person try again", async () => {

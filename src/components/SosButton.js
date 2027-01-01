@@ -134,6 +134,11 @@ export default function SosButton({ contacts = [] }) {
         {notified.some((n) => n.smsStatus !== "sent") && (
           <div style={styles.smallRed}>NOT reached by text: {notified.filter((n) => n.smsStatus !== "sent").map((n) => `${n.name} (${n.phone})`).join(", ")}. Call them yourself.</div>
         )}
+        {notified.some((n) => n.smsStatus !== "sent") && (
+          <a style={styles.dial} href={`sms:${notified.filter((n) => n.smsStatus !== "sent").map((n) => n.phone.replace(/[^+\d]/g, "")).join(",")}?body=${encodeURIComponent(`SOS: I need help.${place.trim() ? ` I am near ${place.trim()}.` : ""}`)}`}>
+            Text them from my phone
+          </a>
+        )}
         {!notified.length && <div style={styles.smallRed}>No trusted contacts were texted.</div>}
         <div style={styles.smallRed}>If you are in danger, call now:</div>
         {dial}

@@ -63,6 +63,7 @@ import Notifications from "../pages/Notifications";
 import Profile from "../pages/Profile";
 import PostView from "../pages/PostView";
 import TrustedContacts from "../pages/TrustedContacts";
+import SchoolTimetables from "../pages/SchoolTimetables";
 import AccountStanding from "../pages/AccountStanding";
 import EditProfile from "../pages/EditProfile";
 import Search from "../pages/Search";
@@ -401,6 +402,8 @@ export default function AppRoutes() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/post/:id" element={<PostView />} />
           <Route path="/trusted-contacts" element={<TrustedContacts />} />
+          <Route path="/school-timetables" element={<SchoolTimetables />} />
+          <Route path="/school-timetables/:id" element={<SchoolTimetables />} />
           <Route path="/account-standing" element={<AccountStanding />} />
           <Route path="/profile/edit" element={<EditProfile />} />
           <Route path="/search" element={<Search />} />
