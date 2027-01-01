@@ -31,6 +31,7 @@ export default function Settings() {
 
       <PrivacySettingsCard />
       <p><Link to="/account-standing">Account standing and appeals</Link></p>
+      <p><Link to="/trusted-contacts">Trusted contacts for SOS</Link></p>
       <DeleteAccountCard />
       <p><Link to="/terms">Terms of Service</Link> · <Link to="/privacy">Privacy Notice</Link></p>
 

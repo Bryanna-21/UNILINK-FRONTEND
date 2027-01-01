@@ -100,11 +100,12 @@ test("after sending, the numbers are dialable links and nothing is called automa
 });
 
 test("trusted contacts being alerted is mentioned only when it happened", async () => {
-  emergencyService.reportEmergency.mockResolvedValue({ data: { notifiedContacts: ["a"] } });
+  emergencyService.reportEmergency.mockResolvedValue({ data: { notifiedContacts: [{ name: "Mum", phone: "0712", smsStatus: "sent" }, { name: "Dad", phone: "0733", smsStatus: "failed" }] } });
   await render();
   await fire(sosButton(), "pointerdown");
   await fullCountdown();
-  expect(text()).toContain("trusted contacts were also alerted");
+  expect(text()).toContain("Text sent to: Mum.");
+  expect(text()).toContain("NOT reached by text: Dad (0733)");
 });
 
 test("a failure says so, offers the numbers, and lets the person try again", async () => {
