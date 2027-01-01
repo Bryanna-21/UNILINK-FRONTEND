@@ -63,6 +63,7 @@ import Notifications from "../pages/Notifications";
 import Profile from "../pages/Profile";
 import PostView from "../pages/PostView";
 import TrustedContacts from "../pages/TrustedContacts";
+import FinancialSupport from "../pages/FinancialSupport";
 import SchoolTimetables from "../pages/SchoolTimetables";
 import AccountStanding from "../pages/AccountStanding";
 import EditProfile from "../pages/EditProfile";
@@ -90,9 +91,13 @@ import NotFound from "../pages/Errors/NotFound";
 import Download from "../pages/Download";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
+import SharedPage from "../pages/SharedPage";
+import ShareReturn from "../components/ShareReturn";
 
 export default function AppRoutes() {
   return (
+    <>
+    <ShareReturn />
     <Routes>
       {/* ===== Public routes ===== */}
       <Route element={<PublicRoute />}>
@@ -402,6 +407,7 @@ export default function AppRoutes() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/post/:id" element={<PostView />} />
           <Route path="/trusted-contacts" element={<TrustedContacts />} />
+          <Route path="/financial-support" element={<FinancialSupport />} />
           <Route path="/school-timetables" element={<SchoolTimetables />} />
           <Route path="/school-timetables/:id" element={<SchoolTimetables />} />
           <Route path="/account-standing" element={<AccountStanding />} />
@@ -434,8 +440,10 @@ export default function AppRoutes() {
       <Route path="/download" element={<Download />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
+      <Route path="/s/:token" element={<SharedPage />} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }

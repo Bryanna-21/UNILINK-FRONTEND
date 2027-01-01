@@ -25,6 +25,25 @@ export default function SosButton({ contacts = [] }) {
   const placeRef = useRef("");
   placeRef.current = place;
 
+  const [reportId, setReportId] = useState(null);
+
+  // Delivery receipts arrive after the reply, so check again for a little while.
+  useEffect(() => {
+    if (phase !== "sent" || !reportId) return undefined;
+    let tries = 0;
+    const timer = setInterval(async () => {
+      tries += 1;
+      if (tries >= 6) clearInterval(timer);
+      try {
+        const mine = (await emergencyService.getMyReports())?.data?.find((r) => r._id === reportId);
+        if (mine?.notifiedContacts) setNotified(mine.notifiedContacts);
+      } catch {
+        // keep what is already shown
+      }
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [phase, reportId]);
+
   const clearHold = () => {
     if (holdTimer.current) {
       clearTimeout(holdTimer.current);
@@ -52,6 +71,7 @@ export default function SosButton({ contacts = [] }) {
       });
       const list = res?.data?.notifiedContacts;
       setNotified(Array.isArray(list) ? list : []);
+      setReportId(res?.data?._id || null);
       setPhase("sent");
     } catch (err) {
       setErrorText(err?.response?.data?.message || "Check your connection.");
@@ -139,6 +159,11 @@ export default function SosButton({ contacts = [] }) {
             Text them from my phone
           </a>
         )}
+        {notified.map((n) => n.deliveryStatus && (
+          <div key={n.phone} style={styles.smallRed}>
+            {n.name}: {n.deliveryStatus === "delivered" ? "delivered" : ["failed", "undelivered"].includes(n.deliveryStatus) ? `NOT delivered. Call ${n.phone}.` : "on its way"}
+          </div>
+        ))}
         {!notified.length && <div style={styles.smallRed}>No trusted contacts were texted.</div>}
         <div style={styles.smallRed}>If you are in danger, call now:</div>
         {dial}
