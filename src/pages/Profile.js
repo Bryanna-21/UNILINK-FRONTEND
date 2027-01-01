@@ -69,6 +69,8 @@ export default function Profile() {
 
       <MeTabs userId={user.id} />
 
+      <Link className="list-btn" to="/school-timetables">School timetable</Link>
+
       <nav className="sh-stack me-menu" aria-label="Me">
         {items.map(([label, path]) => (
           <Link className="sh-nav-card me-menu-item" to={path} key={path}>
