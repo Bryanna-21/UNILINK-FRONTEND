@@ -28,7 +28,7 @@ export default function EditProfile() {
         form
       );
 
-      updateUser(res.data.data);
+      updateUser({ ...user, ...res.data.data, id: user.id });
       notify.success("Profile updated.");
     } catch (err) {
       console.error(err);
@@ -36,8 +36,26 @@ export default function EditProfile() {
     }
   };
 
+  const upload = async (kind, file) => {
+    if (!file) return;
+    const data = new FormData();
+    data.append(kind, file);
+    try {
+      const res = await API.put(`/profile/me/${kind}`, data, { headers: { "Content-Type": "multipart/form-data" }, timeout: 60000 });
+      updateUser({ ...user, [`${kind}Url`]: res.data.data.url });
+      notify.success(kind === "avatar" ? "Profile picture updated." : "Cover photo updated.");
+    } catch (err) {
+      notify.error(getErrorMessage(err, "We couldn't upload that picture."));
+    }
+  };
+
   return (
     <>
+      {user?.coverUrl && <img src={user.coverUrl} alt="Your cover" style={{ width: "100%", height: 140, objectFit: "cover" }} />}
+      {user?.avatarUrl && <img src={user.avatarUrl} alt="Your profile" style={{ width: 88, height: 88, borderRadius: "50%", objectFit: "cover" }} />}
+      <label style={{ display: "block", margin: "8px 0" }}>Profile picture <input type="file" accept="image/*" onChange={(e) => upload("avatar", e.target.files[0])} /></label>
+      <label style={{ display: "block", margin: "8px 0" }}>Cover photo <input type="file" accept="image/*" onChange={(e) => upload("cover", e.target.files[0])} /></label>
+
       <form onSubmit={handleSubmit}>
         <input
           placeholder="Name"
