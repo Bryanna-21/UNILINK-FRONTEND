@@ -61,6 +61,8 @@ import Messages from "../pages/Messages";
 import MessageThread from "../pages/MessageThread";
 import Notifications from "../pages/Notifications";
 import Profile from "../pages/Profile";
+import PostView from "../pages/PostView";
+import AccountStanding from "../pages/AccountStanding";
 import EditProfile from "../pages/EditProfile";
 import Search from "../pages/Search";
 import UserProfile from "../pages/UserProfile";
@@ -396,6 +398,8 @@ export default function AppRoutes() {
             }
           />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/post/:id" element={<PostView />} />
+          <Route path="/account-standing" element={<AccountStanding />} />
           <Route path="/profile/edit" element={<EditProfile />} />
           <Route path="/search" element={<Search />} />
           <Route path="/marketplace" element={<Marketplace />} />

@@ -30,6 +30,7 @@ export default function Settings() {
       </Card>
 
       <PrivacySettingsCard />
+      <p><Link to="/account-standing">Account standing and appeals</Link></p>
       <DeleteAccountCard />
       <p><Link to="/terms">Terms of Service</Link> · <Link to="/privacy">Privacy Notice</Link></p>
 

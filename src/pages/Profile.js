@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import MeTabs from "../components/MeTabs";
 import { useAuth } from "../context/AuthContext";
 
 import "../styles/pages/studentHome.css";
@@ -65,6 +66,8 @@ export default function Profile() {
           Edit Profile
         </Link>
       </section>
+
+      <MeTabs userId={user.id} />
 
       <nav className="sh-stack me-menu" aria-label="Me">
         {items.map(([label, path]) => (
