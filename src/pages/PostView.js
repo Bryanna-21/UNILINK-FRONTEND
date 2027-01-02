@@ -1,3 +1,4 @@
+import LinkActions from "../components/LinkActions";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../services/api";
@@ -27,6 +28,7 @@ export default function PostView() {
       {!post ? <p role={error ? "alert" : undefined}>{error || "Loading…"}</p> : (
         <>
           <PostCard post={post} refresh={load} />
+          <LinkActions path={`/post/${id}`} />
           {post.userId === user?.id && <ShareButton postId={post._id} />}
           <button type="button" className="list-btn" onClick={() => setShowComments(true)}>Comments</button>
           {showComments && <CommentsSheet post={post} onClose={() => setShowComments(false)} onCountChange={() => {}} />}

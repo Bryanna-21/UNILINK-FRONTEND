@@ -1,3 +1,4 @@
+import MessageBody from "../components/MessageBody";
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { toast } from "react-hot-toast";
@@ -327,7 +328,7 @@ const MessageThread = () => {
               {!isMine && (conversation.type === "course" || conversation.type === "group") && (
                 <div className="message-sender">{senderName}</div>
               )}
-              <div className="message-bubble">{m.text}</div>
+              <div className="message-bubble"><MessageBody message={m} /></div>
               {isSeen && (
                 <span className="message-seen" aria-label="Seen">
                   Seen

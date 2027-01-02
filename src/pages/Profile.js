@@ -1,3 +1,4 @@
+import LinkActions from "../components/LinkActions";
 import { Link } from "react-router-dom";
 
 import MeTabs from "../components/MeTabs";
@@ -67,6 +68,7 @@ export default function Profile() {
         </Link>
       </section>
 
+      <LinkActions path={`/user/${user.id}`} />
       <MeTabs userId={user.id} />
 
       <Link className="list-btn" to="/school-timetables">School timetable</Link>

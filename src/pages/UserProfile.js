@@ -1,3 +1,4 @@
+import LinkActions from "../components/LinkActions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-hot-toast";
@@ -153,6 +154,7 @@ export default function UserProfile() {
         </div>
 
         <h1>{profile.name}</h1>
+          <LinkActions path={`/user/${id}`} />
         {profile.username && <p className="up-username">@{profile.username}</p>}
         <span className="up-role">{profile.role}</span>
         {profile.bio && <p className="up-bio">{profile.bio}</p>}

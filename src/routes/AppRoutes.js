@@ -1,3 +1,4 @@
+import ReturnToLink from "../components/ReturnToLink";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import ProtectedRoute from "./ProtectedRoute";
@@ -98,6 +99,7 @@ export default function AppRoutes() {
   return (
     <>
     <ShareReturn />
+    <ReturnToLink />
     <Routes>
       {/* ===== Public routes ===== */}
       <Route element={<PublicRoute />}>
